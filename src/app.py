@@ -1,6 +1,5 @@
 import pandas as pd
 
-
 class Main:
     filename = None
 
@@ -11,7 +10,10 @@ class Main:
             self.start()
 
     def start(self):
-        self.read_file()
+        df = self.read_file()
+        if df is not None:
+            df_filtered = self.filter(df)
+
         self.close()
 
     def read_file(self):
@@ -28,7 +30,6 @@ class Main:
                 exit()
 
             print(f"\nProcessando dados do arquivo: {self.filename}")
-            print(df)
             return df
 
         except FileNotFoundError:
@@ -38,9 +39,14 @@ class Main:
             print(f"Erro: {e}")
             return None
 
+    def filter(self, df):
+        df = df[df["Status_Final"].isin(["FALHA", "RETRABALHO"])]
+        print(df)
+        return df
+
     def close(self):
         exit()
 
 
-if __name__ == "__main__":
-    Main(input("Insira o nome do arquivo: "))
+
+Main(input("Insira o nome do arquivo: "))
