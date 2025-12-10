@@ -1,4 +1,6 @@
 import pandas as pd
+import os
+
 from filter import Filter
 from group import Group
 
@@ -6,7 +8,7 @@ class Main:
     filename = None
 
     def __init__(self, filename):
-        self.filename = filename
+        self.filename = os.path.join('..', 'data', 'import', filename)
 
         if __name__ == "__main__":
             self.start()
