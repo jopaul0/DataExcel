@@ -1,25 +1,46 @@
 import pandas as pd
 
-def filter(filename):
-    df = None
-    try:
-        if filename.endswith('.xlsx'):
-            df = pd.read_excel(filename)
 
-        elif filename.endswith('.csv'):
-            df = pd.read_csv(filename)
+class Main:
+    filename = None
 
-        else:
-            print('Formato não suportado.')
-            exit()
+    def __init__(self, filename):
+        self.filename = filename
 
-        print(f"\nProcessando dados do arquivo: {filename}")
-        print(df)
+        if __name__ == "__main__":
+            self.start()
 
-    except FileNotFoundError:
-        print(f"Erro: Arquivo {filename} não foi encontrado.")
-    except Exception as e:
-        print(f"Erro: {e}")
+    def start(self):
+        self.read_file()
+        self.close()
+
+    def read_file(self):
+        df = None
+        try:
+            if self.filename.endswith('.xlsx'):
+                df = pd.read_excel(self.filename)
+
+            elif self.filename.endswith('.csv'):
+                df = pd.read_csv(self.filename)
+
+            else:
+                print('Formato não suportado.')
+                exit()
+
+            print(f"\nProcessando dados do arquivo: {self.filename}")
+            print(df)
+            return df
+
+        except FileNotFoundError:
+            print(f"Erro: Arquivo {self.filename} não foi encontrado.")
+            return None
+        except Exception as e:
+            print(f"Erro: {e}")
+            return None
+
+    def close(self):
+        exit()
+
 
 if __name__ == "__main__":
-    filter(input("Insira o nome do arquivo: "))
+    Main(input("Insira o nome do arquivo: "))
