@@ -1,4 +1,5 @@
 import pandas as pd
+from filters import Filter
 
 class Main:
     filename = None
@@ -40,7 +41,8 @@ class Main:
             return None
 
     def filter(self, df):
-        df = df[df["Status_Final"].isin(["FALHA", "RETRABALHO"])]
+        filter = Filter(input("Insira o nome da coluna de status: "), input("Insira o nome dos status separados por vírgula (ex: Aprovado, Reprovado): "))
+        df = filter.filter(df)
         print(df)
         return df
 
