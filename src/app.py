@@ -12,8 +12,17 @@ class Main:
 
     def start(self):
         df = self.read_file()
+
         if df is not None:
+        # Toda a lógica vem aqui dentro
             df_filtered = self.filter(df)
+
+            if df_filtered.empty:
+                print("O sistema está funcionando perfeitamente!")
+                self.close()
+
+
+
 
         self.close()
 
@@ -43,8 +52,12 @@ class Main:
     def filter(self, df):
         filter = Filter(input("Insira o nome da coluna de status: "), input("Insira o nome dos status separados por vírgula (ex: Aprovado, Reprovado): "))
         df = filter.filter(df)
-        print(df)
-        return df
+        if df is not None:
+            print(df)
+            return df
+        else:
+            print("Erro ao encontrar a coluna de status.")
+            self.close()
 
     def close(self):
         exit()

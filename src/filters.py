@@ -8,5 +8,9 @@ class Filter:
         self.status_col = [line.strip() for line in self.status_col]
 
     def filter(self, df):
-        df = df[df[self.name_col].isin(self.status_col)]
-        return df
+        try:
+            df = df[df[self.name_col].isin(self.status_col)]
+            return df
+        except Exception as e:
+            print(e)
+            return None
