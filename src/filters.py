@@ -1,15 +1,15 @@
 class Filter:
-    name_col = 'status'
-    status_col = ['APROVADO', 'REPROVADO']
+    col = 'status'
+    lines = ['APROVADO', 'REPROVADO']
 
-    def __init__(self, name_col, status_col):
-        self.name_col = name_col
-        self.status_col = status_col.split(',')
-        self.status_col = [line.strip() for line in self.status_col]
+    def __init__(self, col, lines):
+        self.col = col
+        self.lines = lines.split(',')
+        self.lines = [line.strip() for line in self.lines]
 
     def filter(self, df):
         try:
-            df = df[df[self.name_col].isin(self.status_col)]
+            df = df[df[self.col].isin(self.lines)]
             return df
         except Exception as e:
             print(e)
