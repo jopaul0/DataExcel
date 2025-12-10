@@ -1,5 +1,6 @@
 import pandas as pd
-from filters import Filter
+from filter import Filter
+from group import Group
 
 class Main:
     filename = None
@@ -22,9 +23,19 @@ class Main:
                 self.close()
 
 
+            new_df = self.calculate(df_filtered)
+
+            if new_df is None:
+                print("Erro ao encontrar as colunas de agrupamento e soma.")
+
 
 
         self.close()
+
+    def calculate(self, df):
+        group = Group(input("Insira o campo de agrupamento: "), input("Insira o campo de soma: "))
+        new_df = group.create_groups(df)
+        return new_df
 
     def read_file(self):
         df = None
@@ -53,7 +64,6 @@ class Main:
         filter = Filter(input("Insira o nome da coluna de status: "), input("Insira o nome dos status separados por vírgula (ex: Aprovado, Reprovado): "))
         df = filter.filter(df)
         if df is not None:
-            print(df)
             return df
         else:
             print("Erro ao encontrar a coluna de status.")
