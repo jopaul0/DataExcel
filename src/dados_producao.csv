@@ -1,0 +1,16 @@
+ID_Registro,Equipamento,Data_Criacao,Status_Final,Tempo_Gasto_Minutos,Operador
+1001,Máquina CNC-01,2025-11-20,APROVADO,45,Ana
+1002,Estação de Teste,2025-11-20,APROVADO,15,Bruno
+1003,Linha de Montagem,2025-11-21,FALHA,120,Carla
+1004,Máquina CNC-02,2025-11-21,APROVADO,60,David
+1005,Estação de Teste,2025-11-21,RETRABALHO,30,Bruno
+1006,Máquina CNC-01,2025-11-22,APROVADO,50,Ana
+1007,Linha de Montagem,2025-11-22,FALHA,180,Carla
+1008,Máquina CNC-02,2025-11-23,RETRABALHO,45,David
+1009,Estação de Teste,2025-11-23,RETRABALHO,25,Bruno
+1010,Máquina CNC-01,2025-11-24,APROVADO,40,Ana
+1011,Linha de Montagem,2025-11-24,RETRABALHO,90,Carla
+1012,Máquina CNC-02,2025-11-25,FALHA,150,David
+1013,Máquina CNC-01,2025-11-25,RETRABALHO,60,Ana
+1014,Estação de Teste,2025-11-26,APROVADO,10,Bruno
+1015,Máquina CNC-02,2025-11-26,APROVADO,55,David
